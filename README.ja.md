@@ -40,7 +40,7 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 | [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | AR Occlusion Manager の環境深度を、ワールド空間の点群として描画します。シェーダー `DepthPointCloud.shader` が、深度ビューの視野角と姿勢を使って各深度ピクセルを GPU で 3D 位置に変換します。描画する深度の範囲、色の範囲、点の大きさ、間引きの量は Inspector で設定できます。 |
 | [`DepthImagePanel.cs`](./OpenXR-Sample/Assets/Scripts/DepthImagePanel.cs) | 環境深度の画像を、頭に追従するパネルに表示します。各ピクセルは `DepthImage.shader` が距離に応じて色付けします。パネルの位置、追従の速さ、色の範囲は Inspector で設定できます。 |
 | [`DepthControls.cs`](./OpenXR-Sample/Assets/Scripts/DepthControls.cs) | UI のボタンが押されると、環境深度の時間方向の平滑化のオン・オフを切り替えたり、点群と深度画像の更新を止めたり再開したりします。平滑化をオンにすると複数フレームを合成した安定した深度に、オフにすると計測したままの深度になります。 |
-| [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | 点群をカメラ画像で色付けします。各点を、カメラの焦点距離と頭に対するカメラの位置を使って画像に投影します。Android XR はこれらを提供しないため、初期値には [xrblocks](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts) の XREAL AURA 向けの暫定値を使っています。カメラ画像は約 100 ms 遅れて届くため、その分だけ前の頭の姿勢で投影します。遅延の量は Inspector で設定できます。 |
+| [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | 点群をカメラ画像で色付けします。各点を、カメラの焦点距離と頭に対するカメラの位置を使って画像に投影します。Android XR はこれらを提供しないため、初期値には [xrblocks](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts) の XREAL AURA 向けの暫定値を使っています。カメラ画像は少し遅れて届くため、その分だけ前の頭の姿勢で投影します。遅延の量は Inspector で設定できます。 |
 
 ## 必要な環境
 
