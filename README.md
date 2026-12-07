@@ -7,7 +7,7 @@
 | [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) |
 | ▶ [Watch the demo video on YouTube](https://youtu.be/52wZrd1oV24) | ▶ [Watch the demo video on YouTube](https://youtu.be/FxXNzq-5ClU) |
 
-A Unity starter project for building Android XR apps for XREAL AURA. The six sample scenes show how to render a 3D object, manipulate it with hand tracking, add an interactive UI in 3D space, access the camera image, hide virtual content behind real objects with occlusion, and recognize and track an image marker. The project uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
+A Unity starter project for building Android XR apps for XREAL AURA. The seven sample scenes show how to render a 3D object, manipulate it with hand tracking, add an interactive UI in 3D space, access the camera image, hide virtual content behind real objects with occlusion, recognize and track an image marker, and draw the depth of your surroundings as a point cloud. The project uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
 
 ## Sample scenes
 
@@ -21,6 +21,7 @@ Open these scenes from `Assets/Scenes` in the `OpenXR-Sample` Unity project.
 | [`3-CameraImage`](./OpenXR-Sample/Assets/Scenes/3-CameraImage.unity) | Grant the camera permission when asked, and the image from the device’s camera appears on a panel in your surroundings. The available cameras and the image size are shown on a label. |
 | [`4-Occlusion`](./OpenXR-Sample/Assets/Scenes/4-Occlusion.unity) | Real objects such as walls hide the cube behind them. Move the cube into a wall as in `1-ObjectManipulation`, and the part inside the wall is hidden. Grant the permission Android XR requires for occlusion when asked. |
 | [`5-ImageTracking`](./OpenXR-Sample/Assets/Scenes/5-ImageTracking.unity) | Show the marker image (`Assets/ImageTracking/Markers/logo.png`) on a screen, and the cube appears on it and follows its position and orientation. When the marker is lost, the cube stays where it was; you can set it to hide instead in the Inspector. Grant the permission Android XR requires for image tracking when asked. |
+| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | The depth that Android XR measures of your surroundings appears as a point cloud on the real surfaces. The points change color with distance, from blue at 0.3 m to red at 2.5 m; nearer and farther points take the color of the nearest or farthest end. Grant the permission Android XR requires for occlusion when asked. |
 
 ## Sample scripts
 
@@ -35,6 +36,7 @@ The scripts in `Assets/Scripts` were written for this starter kit. You can reuse
 | [`OcclusionEnabler.cs`](./OpenXR-Sample/Assets/Scripts/OcclusionEnabler.cs) | Turns on the AR Occlusion Manager after the user grants the permission Android XR requires for occlusion. |
 | [`ImageTrackingEnabler.cs`](./OpenXR-Sample/Assets/Scripts/ImageTrackingEnabler.cs) | Turns on the AR Tracked Image Manager after the user grants the permission Android XR requires for image tracking. |
 | [`TrackedImageFollower.cs`](./OpenXR-Sample/Assets/Scripts/TrackedImageFollower.cs) | Makes a target object follow one tracked image, chosen by its name in the reference image library. Add one per marker. |
+| [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | Draws the environment depth from the AR Occlusion Manager as a point cloud in world space. Its shader, `DepthPointCloud.shader`, turns each depth pixel into a 3D position on the GPU with the field of view and pose of the depth view. Set the depth range to draw, the color range, the point size, and how many pixels to skip in the Inspector. |
 
 ## Requirements
 
