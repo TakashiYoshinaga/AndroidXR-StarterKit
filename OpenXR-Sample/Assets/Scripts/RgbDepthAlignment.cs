@@ -47,6 +47,15 @@ namespace AndroidXRStarterKit
         [Tooltip("Requested capture size. The intrinsics below are scaled to the size the device actually gives.")]
         [SerializeField] Vector2Int _requestedSize = new Vector2Int(1280, 720);
 
+        // Sources of the default camera parameters:
+        // - Intrinsics and pose come from xrblocks' provisional XREAL AURA values in src/camera/AuraCameraParams.ts
+        //   (https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts):
+        //   AURA_INTRINSICS_MATRIX gives fx = fy = 850, cx = 640, cy = 360 for a 1280x720 image, and
+        //   AURA_CAMERA_POSE_POSITION is (0, 0, -0.06) with no rotation. xrblocks comments that the pose is
+        //   "Tuned by hand. Likely incorrect.", and that it is relative to the left camera. three.js looks down -z,
+        //   so the same offset is (0, 0, 0.06) here, applied to the head (Unity's main camera).
+        // - The 100 ms delay was found by hand on XREAL AURA (1280x720 camera image): it is the delay at which
+        //   the colors stop trailing the head as it turns over a stopped point cloud.
         [Header("Initial values (the device keeps the last tuned values)")]
         [Tooltip("Camera position in the head's space, in meters (x: right, y: up, z: forward).")]
         [SerializeField] Vector3 _position = new Vector3(0f, 0f, 0.06f);
@@ -78,7 +87,7 @@ namespace AndroidXRStarterKit
         [SerializeField] TMP_Text _colorButtonLabel;
 
         [Header("Delay compensation")]
-        [Tooltip("Projects the camera image with the head pose from this many milliseconds ago, because the camera image arrives late. About 100 ms matches XREAL AURA with a 1280x720 image.")]
+        [Tooltip("Projects the camera image with the head pose from this many milliseconds ago, because the camera image arrives late. About 100 ms matches XREAL AURA with a 1280x720 image (found by hand; see the comment above the initial values).")]
         [SerializeField, Range(0f, MaxDelayMs)] float _delayMs = 100f;
 
         const float MaxDelayMs = 300f;
