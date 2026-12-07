@@ -41,12 +41,13 @@ namespace AndroidXRStarterKit
         [SerializeField] Vector2 _depthRange = new Vector2(0.2f, 5f);
         [Tooltip("Depth range in meters that the color map spans. Points nearer or farther get the color of the nearest or farthest end.")]
         [SerializeField] Vector2 _colorRange = new Vector2(0.3f, 2.5f);
-        [Tooltip("Keep drawing the last depth frame instead of updating.")]
+        [Tooltip("Keep drawing the last depth frame instead of updating, so you can walk around it.")]
         [SerializeField] bool _freeze;
         [Tooltip("Flip the depth image vertically. Use it if the point cloud appears upside down.")]
         [SerializeField] bool _flipVertical;
 
         Texture _depthTexture;
+        RenderTexture _snapshot;
         Pose _pose;
         XRFov _fov;
         bool _hasFrame;
@@ -55,6 +56,24 @@ namespace AndroidXRStarterKit
         int _meshColumns;
         int _meshRows;
         MaterialPropertyBlock _properties;
+
+        /// <summary>
+        /// When true, the point cloud keeps the depth frame it had and stops updating. Set it back to false to resume.
+        /// </summary>
+        public bool Frozen
+        {
+            get => _freeze;
+            set
+            {
+                // Copy right away, while the texture still matches the stored pose.
+                if (value && !_freeze && _hasFrame && _snapshot == null)
+                {
+                    _snapshot = DepthSnapshot.Capture(_depthTexture);
+                }
+
+                _freeze = value;
+            }
+        }
 
         void OnEnable()
         {
@@ -79,6 +98,8 @@ namespace AndroidXRStarterKit
             {
                 Destroy(_mesh);
             }
+
+            DepthSnapshot.Release(ref _snapshot);
         }
 
         void OnFrameReceived(AROcclusionFrameEventArgs args)
@@ -134,11 +155,22 @@ namespace AndroidXRStarterKit
                 return;
             }
 
-            var width = _depthTexture.width;
-            var height = _depthTexture.height;
+            // Android XR keeps writing new depth into the same texture, so freezing needs a copy of it.
+            if (_freeze && _snapshot == null)
+            {
+                _snapshot = DepthSnapshot.Capture(_depthTexture);
+            }
+            else if (!_freeze && _snapshot != null)
+            {
+                DepthSnapshot.Release(ref _snapshot);
+            }
+
+            var depthTexture = _snapshot != null ? _snapshot : _depthTexture;
+            var width = depthTexture.width;
+            var height = depthTexture.height;
             EnsureMesh((width + _stride - 1) / _stride, (height + _stride - 1) / _stride);
 
-            _properties.SetTexture(DepthTexId, _depthTexture);
+            _properties.SetTexture(DepthTexId, depthTexture);
             _properties.SetFloat(ViewIndexId, _viewIndex);
             _properties.SetVector(TanAnglesId, new Vector4(
                 Mathf.Tan(-Mathf.Abs(_fov.angleLeft)),
