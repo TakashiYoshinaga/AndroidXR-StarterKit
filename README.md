@@ -2,10 +2,10 @@
 
 [日本語](./README.ja.md)
 
-| scenes 0–2 | scenes 3–5 |
-| --- | --- |
-| [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) |
-| ▶ [Watch the demo video on YouTube](https://youtu.be/52wZrd1oV24) | ▶ [Watch the demo video on YouTube](https://youtu.be/FxXNzq-5ClU) |
+| scenes 0–2 | scenes 3–5 | scenes 6–7 |
+| --- | --- | --- |
+| [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) | [![Android XR depth point cloud and camera color demo video](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) |
+| ▶ [Watch the demo video on YouTube](https://youtu.be/52wZrd1oV24) | ▶ [Watch the demo video on YouTube](https://youtu.be/FxXNzq-5ClU) | ▶ [Watch the demo video on YouTube](https://youtu.be/5Tn0rGXJKUk) |
 
 A Unity starter project for building Android XR apps for XREAL AURA. The eight sample scenes show how to render a 3D object, manipulate it with hand tracking, add an interactive UI in 3D space, access the camera image, hide virtual content behind real objects with occlusion, recognize and track an image marker, draw the depth of your surroundings as a point cloud, and color that point cloud with the camera image. The project uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
 
