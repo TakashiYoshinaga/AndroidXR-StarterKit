@@ -93,6 +93,13 @@ namespace AndroidXRStarterKit
                 return;
             }
 
+            // The first frame after the depth starts can arrive before the view is known, with a zero field of view.
+            var fov = fovs[_viewIndex];
+            if (Mathf.Approximately(fov.angleLeft, fov.angleRight) || Mathf.Approximately(fov.angleUp, fov.angleDown))
+            {
+                return;
+            }
+
             Texture depthTexture = null;
             foreach (var texture in args.externalTextures)
             {
@@ -110,7 +117,7 @@ namespace AndroidXRStarterKit
 
             _depthTexture = depthTexture;
             _pose = poses[_viewIndex];
-            _fov = fovs[_viewIndex];
+            _fov = fov;
             _hasFrame = true;
 
             if (!_loggedFirstFrame)

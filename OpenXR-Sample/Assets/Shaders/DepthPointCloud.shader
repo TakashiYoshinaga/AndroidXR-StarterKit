@@ -23,6 +23,7 @@ Shader "AndroidXRStarterKit/DepthPointCloud"
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "DepthColorMap.hlsl"
 
             TEXTURE2D_ARRAY_FLOAT(_DepthTex);
 
@@ -52,23 +53,6 @@ Shader "AndroidXRStarterKit/DepthPointCloud"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            // Turbo color map (polynomial approximation by Google).
-            half3 Turbo(float x)
-            {
-                x = saturate(x);
-                const float4 kR4 = float4(0.13572138, 4.61539260, -42.66032258, 132.13108234);
-                const float4 kG4 = float4(0.09140261, 2.19418839, 4.84296658, -14.18503333);
-                const float4 kB4 = float4(0.10667330, 12.64194608, -60.58204836, 110.36276771);
-                const float2 kR2 = float2(-152.94239396, 59.28637943);
-                const float2 kG2 = float2(4.27729857, 2.82956604);
-                const float2 kB2 = float2(-89.90310912, 27.34824973);
-                float4 v4 = float4(1.0, x, x * x, x * x * x);
-                float2 v2 = v4.zw * v4.z;
-                return saturate(half3(
-                    dot(v4, kR4) + dot(v2, kR2),
-                    dot(v4, kG4) + dot(v2, kG2),
-                    dot(v4, kB4) + dot(v2, kB2)));
-            }
 
             Varyings Vert(Attributes input)
             {
@@ -104,8 +88,7 @@ Shader "AndroidXRStarterKit/DepthPointCloud"
                 float3 positionEye = TransformWorldToView(positionWS);
                 positionEye.xy += input.corner * (0.5 * spacing * _DepthRange.z);
                 output.positionCS = TransformWViewToHClip(positionEye);
-                // Turbo() saturates its input, so depths outside the color range get the end colors.
-                output.color = Turbo((depth - _ColorRange.x) / (_ColorRange.y - _ColorRange.x));
+                output.color = DepthToColor(depth, _ColorRange.xy);
                 return output;
             }
 
