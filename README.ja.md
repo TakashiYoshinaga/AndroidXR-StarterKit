@@ -21,7 +21,7 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 | [`3-CameraImage`](./OpenXR-Sample/Assets/Scenes/3-CameraImage.unity) | カメラの権限を許可すると、デバイスのカメラ映像が周囲の空間のパネルに表示されます。利用できるカメラの一覧と画像サイズも、ラベルに表示します。 |
 | [`4-Occlusion`](./OpenXR-Sample/Assets/Scenes/4-Occlusion.unity) | 壁のような実物は、その後ろにあるキューブを隠します。`1-ObjectManipulation` と同じ操作でキューブを壁にめり込ませると、壁の中に入った部分が隠れます。Android XR がオクルージョンに必要とする権限は、求められたときに許可してください。 |
 | [`5-ImageTracking`](./OpenXR-Sample/Assets/Scenes/5-ImageTracking.unity) | 画面などに表示したマーカー画像（`Assets/ImageTracking/Markers/logo.png`）を認識すると、その上にキューブが現れ、マーカーの位置と向きに追従します。マーカーを見失ったときは、キューブがその場にとどまります（Inspector で、隠す設定にもできます）。Android XR が画像トラッキングに必要とする権限は、求められたときに許可してください。 |
-| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | Android XR が計測した周囲の深度が、実物の表面に重なる点群として表示されます。点の色は距離に応じて 0.3 m の青から 2.5 m の赤まで変わり、それより近い点と遠い点は両端の色になります。Android XR がオクルージョンに必要とする権限は、求められたときに許可してください。 |
+| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | Android XR が計測した周囲の深度が、実物の表面に重なる点群として表示されます。点の色は距離に応じて 0.3 m の青から 2.5 m の赤まで変わり、それより近い点と遠い点は両端の色になります。視界の右下には、深度画像そのものを同じ色で表示する小さなパネルが、頭に追従して表示されます。Android XR がオクルージョンに必要とする権限は、求められたときに許可してください。 |
 
 ## サンプルスクリプト
 
@@ -37,6 +37,7 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 | [`ImageTrackingEnabler.cs`](./OpenXR-Sample/Assets/Scripts/ImageTrackingEnabler.cs) | Android XR が画像トラッキングに必要とする権限をユーザーが許可したあとで、AR Tracked Image Manager を有効にします。 |
 | [`TrackedImageFollower.cs`](./OpenXR-Sample/Assets/Scripts/TrackedImageFollower.cs) | 参照画像ライブラリでの名前で選んだ 1 枚の追跡画像に、対象のオブジェクトを追従させます。マーカーごとに 1 つ追加します。 |
 | [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | AR Occlusion Manager の環境深度を、ワールド空間の点群として描画します。シェーダー `DepthPointCloud.shader` が、深度ビューの視野角と姿勢を使って各深度ピクセルを GPU で 3D 位置に変換します。描画する深度の範囲、色の範囲、点の大きさ、間引きの量は Inspector で設定できます。 |
+| [`DepthImagePanel.cs`](./OpenXR-Sample/Assets/Scripts/DepthImagePanel.cs) | 環境深度の画像を、頭に追従するパネルに表示します。各ピクセルは `DepthImage.shader` が距離に応じて色付けします。パネルの位置、追従の速さ、色の範囲は Inspector で設定できます。 |
 
 ## 必要な環境
 

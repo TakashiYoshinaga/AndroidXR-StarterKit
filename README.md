@@ -21,7 +21,7 @@ Open these scenes from `Assets/Scenes` in the `OpenXR-Sample` Unity project.
 | [`3-CameraImage`](./OpenXR-Sample/Assets/Scenes/3-CameraImage.unity) | Grant the camera permission when asked, and the image from the device’s camera appears on a panel in your surroundings. The available cameras and the image size are shown on a label. |
 | [`4-Occlusion`](./OpenXR-Sample/Assets/Scenes/4-Occlusion.unity) | Real objects such as walls hide the cube behind them. Move the cube into a wall as in `1-ObjectManipulation`, and the part inside the wall is hidden. Grant the permission Android XR requires for occlusion when asked. |
 | [`5-ImageTracking`](./OpenXR-Sample/Assets/Scenes/5-ImageTracking.unity) | Show the marker image (`Assets/ImageTracking/Markers/logo.png`) on a screen, and the cube appears on it and follows its position and orientation. When the marker is lost, the cube stays where it was; you can set it to hide instead in the Inspector. Grant the permission Android XR requires for image tracking when asked. |
-| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | The depth that Android XR measures of your surroundings appears as a point cloud on the real surfaces. The points change color with distance, from blue at 0.3 m to red at 2.5 m; nearer and farther points take the color of the nearest or farthest end. Grant the permission Android XR requires for occlusion when asked. |
+| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | The depth that Android XR measures of your surroundings appears as a point cloud on the real surfaces. The points change color with distance, from blue at 0.3 m to red at 2.5 m; nearer and farther points take the color of the nearest or farthest end. A small panel at the lower right of your view shows the depth image itself in the same colors and follows your head. Grant the permission Android XR requires for occlusion when asked. |
 
 ## Sample scripts
 
@@ -37,6 +37,7 @@ The scripts in `Assets/Scripts` were written for this starter kit. You can reuse
 | [`ImageTrackingEnabler.cs`](./OpenXR-Sample/Assets/Scripts/ImageTrackingEnabler.cs) | Turns on the AR Tracked Image Manager after the user grants the permission Android XR requires for image tracking. |
 | [`TrackedImageFollower.cs`](./OpenXR-Sample/Assets/Scripts/TrackedImageFollower.cs) | Makes a target object follow one tracked image, chosen by its name in the reference image library. Add one per marker. |
 | [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | Draws the environment depth from the AR Occlusion Manager as a point cloud in world space. Its shader, `DepthPointCloud.shader`, turns each depth pixel into a 3D position on the GPU with the field of view and pose of the depth view. Set the depth range to draw, the color range, the point size, and how many pixels to skip in the Inspector. |
+| [`DepthImagePanel.cs`](./OpenXR-Sample/Assets/Scripts/DepthImagePanel.cs) | Shows the environment depth image on a panel that follows your head, with `DepthImage.shader` coloring each pixel by distance. Set where the panel stays, how quickly it follows, and the color range in the Inspector. |
 
 ## Requirements
 
