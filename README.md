@@ -44,7 +44,7 @@ The scripts in `Assets/Scripts` were written for this starter kit. You can reuse
 
 ## Requirements
 
-- Unity Hub and Unity 6.3 LTS (`6000.3.7f1`). [Unity Editor download](https://unity.com/releases/editor/whats-new/6000.3.7f1)
+- Unity Hub and Unity 6.6 (`6000.6.12f1`). [Unity Editor download](https://unity.com/releases/editor/whats-new/6000.6.12f1)
 - **Android Build Support**, including **Android SDK & NDK Tools** and **OpenJDK**, installed through Unity Hub. [Android XR project setup](https://developer.android.com/develop/xr/unity/setup)
 - XREAL AURA glasses, the Compute Puck, and a data-capable USB-C cable for on-device testing.
 
@@ -71,9 +71,9 @@ You only need to do this again if you delete the `Library` folder.
 
 1. In Unity’s **Project** window, open the scene you want to try from `Assets/Scenes`. For your first build, open `0-ShowObject`.
 2. Go to **File → Build Profiles** and check that the included **Android XR** profile is active. If it isn’t, follow the steps in [Open the project](#open-the-project).
-3. The build scene list starts empty. In the profile, use **Add Settings → Scene List**, then click **Add Open Scenes**. Keep only the scene you want to launch enabled in the list. [Unity scene list guide](https://docs.unity3d.com/6000.3/Documentation/Manual/build-profile-scene-list.html)
+3. The build scene list starts empty. In the profile, use **Add Settings → Scene List**, then click **Add Open Scenes**. Keep only the scene you want to launch enabled in the list. [Unity scene list guide](https://docs.unity3d.com/6000.6/Documentation/Manual/build-profile-scene-list.html)
 4. Enable **USB debugging** in the AURA developer options. Keep the glasses plugged into the Compute Puck and connect your computer to the puck’s charging port with a data-capable USB-C cable. Accept the USB debugging prompt on the device if it appears. [XREAL device setup guide](https://tutorials.xreal.com/docs/aura/developers/getting-started/)
-5. Select the device under **Run Device** and click **Build and Run** to build, install, and launch the APK. To try another sample, add its scene to the list, enable only that scene, and build again. [Unity Android build guide](https://docs.unity3d.com/6000.3/Documentation/Manual/android-BuildProcess.html)
+5. Select the device under **Run Device** and click **Build and Run** to build, install, and launch the APK. To try another sample, add its scene to the list, enable only that scene, and build again. [Unity Android build guide](https://docs.unity3d.com/6000.6/Documentation/Manual/android-BuildProcess.html)
 
 ## License
 
