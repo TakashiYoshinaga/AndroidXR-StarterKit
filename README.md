@@ -2,49 +2,40 @@
 
 [日本語](./README.ja.md)
 
-| scenes 0–2 | scenes 3–5 | scenes 6–7 |
+A Unity starter project for XREAL AURA on Android XR, with ten sample scenes covering hand tracking, spatial UI, camera and depth sensing, and Compute Puck input. It uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
+
+| [Objects, hands, and UI (0–2)](https://youtu.be/52wZrd1oV24) | [Camera, occlusion, and tracking (3–5)](https://youtu.be/FxXNzq-5ClU) | [Depth point clouds (6–7)](https://youtu.be/5Tn0rGXJKUk) |
 | --- | --- | --- |
 | [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) | [![Android XR depth point cloud and camera color demo video](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) |
-| ▶ [Watch the demo video on YouTube](https://youtu.be/52wZrd1oV24) | ▶ [Watch the demo video on YouTube](https://youtu.be/FxXNzq-5ClU) | ▶ [Watch the demo video on YouTube](https://youtu.be/5Tn0rGXJKUk) |
-
-A Unity starter project for building Android XR apps for XREAL AURA. The ten sample scenes show how to render a 3D object, manipulate it with hand tracking, add an interactive UI in 3D space, access the camera image, hide virtual content behind real objects with occlusion, recognize and track an image marker, draw the depth of your surroundings as a point cloud, color that point cloud with the camera image, and use the compute puck’s trackpad and orientation as input. The project uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
 
 ## Sample scenes
 
-Open these scenes from `Assets/Scenes` in the `OpenXR-Sample` Unity project.
+Open a scene from `Assets/Scenes` in the `OpenXR-Sample` Unity project.
 
 | Scene | What to try |
 | --- | --- |
-| [`0-ShowObject`](./OpenXR-Sample/Assets/Scenes/0-ShowObject.unity) | Look for a virtual cube in your surroundings. Start here to check that 3D content appears in the glasses. |
-| [`1-ObjectManipulation`](./OpenXR-Sample/Assets/Scenes/1-ObjectManipulation.unity) | Grab the cube with one hand to move and rotate it. Grab it with both hands and bring your hands closer together or farther apart to resize the cube while its position and rotation stay fixed. |
-| [`2-UI`](./OpenXR-Sample/Assets/Scenes/2-UI.unity) | Press the button on the world-space canvas to show or hide the cube. Select the text field and type with the spatial keyboard to update the label above the cube. |
-| [`3-CameraImage`](./OpenXR-Sample/Assets/Scenes/3-CameraImage.unity) | Grant the camera permission when asked, and the image from the device’s camera appears on a panel in your surroundings. The available cameras and the image size are shown on a label. |
-| [`4-Occlusion`](./OpenXR-Sample/Assets/Scenes/4-Occlusion.unity) | Real objects such as walls hide the cube behind them. Move the cube into a wall as in `1-ObjectManipulation`, and the part inside the wall is hidden. Grant the permission Android XR requires for occlusion when asked. |
-| [`5-ImageTracking`](./OpenXR-Sample/Assets/Scenes/5-ImageTracking.unity) | Show the marker image (`Assets/ImageTracking/Markers/logo.png`) on a screen, and the cube appears on it and follows its position and orientation. When the marker is lost, the cube stays where it was; you can set it to hide instead in the Inspector. Grant the permission Android XR requires for image tracking when asked. |
-| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | The depth that Android XR measures of your surroundings appears as a point cloud on the real surfaces. The points change color with distance, from blue at 0.3 m to red at 2.5 m; nearer and farther points take the color of the nearest or farthest end. A small panel at the lower right of your view shows the depth image itself in the same colors and follows your head. Use the buttons under the panel to turn the temporal smoothing of the depth on or off, and to stop updating the depth so you can walk around the last frame or start it again. Grant the permission Android XR requires for occlusion when asked. |
-| [`7-RgbDepthAlignment`](./OpenXR-Sample/Assets/Scenes/7-RgbDepthAlignment.unity) | The point cloud from `6-DepthPointCloud` takes the colors of the camera image, so it looks like the real surfaces. Press **Camera color** to switch between the camera colors and the depth colors. When you stop updating the depth, the camera image stops too, so you can walk around a colored snapshot. Grant the permissions Android XR requires for occlusion and the camera when asked. |
-| [`8-PuckInputLog`](./OpenXR-Sample/Assets/Scenes/8-PuckInputLog.unity) | Use the trackpad of the XREAL AURA compute puck and move the puck, and a label in front of you lists what Unity receives, one line per event. A tap, a press, and a long press all arrive as a click, so you see when each one goes down and up. Scrolling with two fingers shows how long it lasted and how far it went, and the motion sensors show how the puck is turned. The same lines go to logcat with the prefix `[PuckInput]`. Pinching, rotating, and the position you touch on the trackpad are not reported. |
-| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | A ray starts below your head and points the way you tilt the compute puck. It is white when it hits nothing and yellow when it hits a cube. Press the trackpad while the ray is on a cube to move that cube along the ray; the ray turns green while you hold it. The puck’s heading has no compass and slowly drifts, so hold the trackpad for one second on empty space to turn the ray to where you are looking. If the ray moves in another direction than the puck points, change **Puck Forward Axis** in the Inspector. |
+| [`0-ShowObject`](./OpenXR-Sample/Assets/Scenes/0-ShowObject.unity) | Check that a virtual cube appears in your surroundings. |
+| [`1-ObjectManipulation`](./OpenXR-Sample/Assets/Scenes/1-ObjectManipulation.unity) | Move and rotate the cube with one hand, or resize it in place with both hands. |
+| [`2-UI`](./OpenXR-Sample/Assets/Scenes/2-UI.unity) | Use a button to show or hide the cube and the spatial keyboard to update its label. |
+| [`3-CameraImage`](./OpenXR-Sample/Assets/Scenes/3-CameraImage.unity) | View the live camera feed, available cameras, and image resolution. |
+| [`4-Occlusion`](./OpenXR-Sample/Assets/Scenes/4-Occlusion.unity) | Move the cube into a real wall to see the wall hide the part inside it. |
+| [`5-ImageTracking`](./OpenXR-Sample/Assets/Scenes/5-ImageTracking.unity) | Display the marker on a screen and watch the cube follow it. [Marker image](./OpenXR-Sample/Assets/ImageTracking/Markers/logo.png) |
+| [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | View a distance-colored point cloud and freeze it to inspect a single frame. |
+| [`7-RgbDepthAlignment`](./OpenXR-Sample/Assets/Scenes/7-RgbDepthAlignment.unity) | Use **Camera color** to switch the point cloud between camera and depth colors. |
+| [`8-PuckInputLog`](./OpenXR-Sample/Assets/Scenes/8-PuckInputLog.unity) | Inspect trackpad clicks, scrolling, and puck motion on screen and in logcat. |
+| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | Aim the ray by tilting the puck, then press the trackpad to drag a cube. |
 
-## Sample scripts
+Grant the requested permissions in scenes 3–7. For scenes 8–9, check that **Android Mouse Interaction Profile** is enabled in the Android OpenXR settings.
 
-The scripts in `Assets/Scripts` were written for this starter kit. You can reuse them as optional helpers in your own app.
+<details>
+<summary>Scene controls and settings</summary>
 
-| Script | What it does |
-| --- | --- |
-| [`TwoHandsScaleController.cs`](./OpenXR-Sample/Assets/Scripts/TwoHandsScaleController.cs) | Keeps the cube’s rotation fixed while you resize it with both hands and can also lock its position. |
-| [`ToggleCubeVisibility.cs`](./OpenXR-Sample/Assets/Scripts/ToggleCubeVisibility.cs) | Shows or hides the cube when the UI button is pressed. |
-| [`ShowInputText.cs`](./OpenXR-Sample/Assets/Scripts/ShowInputText.cs) | Updates the label above the cube as the text field changes. |
-| [`CameraAccess.cs`](./OpenXR-Sample/Assets/Scripts/CameraAccess.cs) | Requests the camera permission, lists the available cameras, shows the selected camera’s image on a renderer, and logs the results to an optional label. |
-| [`OcclusionEnabler.cs`](./OpenXR-Sample/Assets/Scripts/OcclusionEnabler.cs) | Turns on the AR Occlusion Manager after the user grants the permission Android XR requires for occlusion. |
-| [`ImageTrackingEnabler.cs`](./OpenXR-Sample/Assets/Scripts/ImageTrackingEnabler.cs) | Turns on the AR Tracked Image Manager after the user grants the permission Android XR requires for image tracking. |
-| [`TrackedImageFollower.cs`](./OpenXR-Sample/Assets/Scripts/TrackedImageFollower.cs) | Makes a target object follow one tracked image, chosen by its name in the reference image library. Add one per marker. |
-| [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | Draws the environment depth from the AR Occlusion Manager as a point cloud in world space. Its shader, `DepthPointCloud.shader`, turns each depth pixel into a 3D position on the GPU with the field of view and pose of the depth view. Set the depth range to draw, the color range, the point size, and how many pixels to skip in the Inspector. |
-| [`DepthImagePanel.cs`](./OpenXR-Sample/Assets/Scripts/DepthImagePanel.cs) | Shows the environment depth image on a panel that follows your head, with `DepthImage.shader` coloring each pixel by distance. Set where the panel stays, how quickly it follows, and the color range in the Inspector. |
-| [`DepthControls.cs`](./OpenXR-Sample/Assets/Scripts/DepthControls.cs) | Turns the temporal smoothing of the environment depth on or off, and stops or resumes updating the point cloud and the depth image, when the UI buttons are pressed. Smoothing blends several frames into a steadier depth; without it, each new measurement appears as is. |
-| [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | Colors the point cloud with the camera image. Each point is projected into the image with the camera’s focal length and its position relative to your head. Android XR doesn’t report these, so the defaults are the provisional XREAL AURA values from [xrblocks](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts). The camera image arrives a little late, so the script projects it with your head pose from that long ago; set the delay in the Inspector. |
-| [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | Shows what the compute puck reports, one line per event: the clicks and scrolling of the trackpad from the Android Mouse Interaction device, and the motion sensors. It writes the same lines to logcat. The **Android Mouse Interaction Profile** must be on in the OpenXR settings. |
-| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | Casts a ray in the direction of the puck’s orientation from `AndroidGameRotationVector`, moves the cube under the ray while the trackpad is pressed, and turns the ray’s heading to your view on a long press. Set the ray origin, the ray length, the long press time, and the puck’s forward axis in the Inspector. |
+- **5 · Image tracking** — By default, the cube stays at its last pose when tracking is lost. You can set it to hide in the Inspector.
+- **6–7 · Depth** — The depth colors run from blue at 0.3 m to red at 2.5 m. The preview panel follows your head. Use **Smoothing** to toggle temporal smoothing and **Measuring / Stopped** to freeze or resume the depth view. In scene 7, freezing also captures the current camera colors.
+- **8 · Puck input** — Taps, presses, and long presses arrive as click down/up events. Two-finger scrolls report duration in frames and scroll deltas. Filter logcat by `[PuckInput]`.
+- **9 · Puck pointer** — The ray turns yellow over a cube and green while you hold it. To correct heading drift, aim at empty space and hold the trackpad for one second. Adjust **Puck Forward Axis** in the Inspector if the ray points off-axis.
+
+</details>
 
 ## Requirements
 
@@ -78,6 +69,33 @@ You only need to do this again if you delete the `Library` folder.
 3. The build scene list starts empty. In the profile, use **Add Settings → Scene List**, then click **Add Open Scenes**. Keep only the scene you want to launch enabled in the list. [Unity scene list guide](https://docs.unity3d.com/6000.6/Documentation/Manual/build-profile-scene-list.html)
 4. Enable **USB debugging** in the AURA developer options. Keep the glasses plugged into the Compute Puck and connect your computer to the puck’s charging port with a data-capable USB-C cable. Accept the USB debugging prompt on the device if it appears. [XREAL device setup guide](https://tutorials.xreal.com/docs/aura/developers/getting-started/)
 5. Select the device under **Run Device** and click **Build and Run** to build, install, and launch the APK. To try another sample, add its scene to the list, enable only that scene, and build again. [Unity Android build guide](https://docs.unity3d.com/6000.6/Documentation/Manual/android-BuildProcess.html)
+
+## Sample scripts
+
+The scripts in `Assets/Scripts` were written for this starter kit. Reuse them as needed in your own app.
+
+<details>
+<summary>Browse the scripts</summary>
+
+| Script | What it does |
+| --- | --- |
+| [`TwoHandsScaleController.cs`](./OpenXR-Sample/Assets/Scripts/TwoHandsScaleController.cs) | Keeps rotation fixed during two-handed scaling, with an option to lock position. |
+| [`ToggleCubeVisibility.cs`](./OpenXR-Sample/Assets/Scripts/ToggleCubeVisibility.cs) | Toggles an object’s visibility from a UI button. |
+| [`ShowInputText.cs`](./OpenXR-Sample/Assets/Scripts/ShowInputText.cs) | Copies text from the input field to the cube’s label as you type. |
+| [`CameraAccess.cs`](./OpenXR-Sample/Assets/Scripts/CameraAccess.cs) | Requests camera access, displays the selected feed, and reports camera details. |
+| [`OcclusionEnabler.cs`](./OpenXR-Sample/Assets/Scripts/OcclusionEnabler.cs) | Enables AR Occlusion Manager after permission is granted. |
+| [`ImageTrackingEnabler.cs`](./OpenXR-Sample/Assets/Scripts/ImageTrackingEnabler.cs) | Enables AR Tracked Image Manager after permission is granted. |
+| [`TrackedImageFollower.cs`](./OpenXR-Sample/Assets/Scripts/TrackedImageFollower.cs) | Makes an object follow a named marker from the reference image library. |
+| [`DepthPointCloud.cs`](./OpenXR-Sample/Assets/Scripts/DepthPointCloud.cs) | Renders environment depth as a world-space point cloud. [Point cloud shader](./OpenXR-Sample/Assets/Shaders/DepthPointCloud.shader) |
+| [`DepthImagePanel.cs`](./OpenXR-Sample/Assets/Scripts/DepthImagePanel.cs) | Shows a distance-colored depth preview that follows your head. [Depth preview shader](./OpenXR-Sample/Assets/Shaders/DepthImage.shader) |
+| [`DepthControls.cs`](./OpenXR-Sample/Assets/Scripts/DepthControls.cs) | Toggles temporal smoothing and freezes or resumes the depth view. |
+| [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | Projects camera colors onto the depth point cloud. |
+| [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | Reports Compute Puck input and sensor data on screen and in logcat. |
+| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | Drives a ray from `AndroidGameRotationVector` and moves cubes on trackpad presses. |
+
+Scene 7 uses provisional XREAL AURA camera calibration values. Adjust the camera delay in the Inspector to match the camera frame to an earlier head pose. [xrblocks calibration source](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts)
+
+</details>
 
 ## License
 
