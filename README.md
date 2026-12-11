@@ -45,7 +45,6 @@ The scripts in `Assets/Scripts` were written for this starter kit. You can reuse
 | [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | Colors the point cloud with the camera image. Each point is projected into the image with the camera’s focal length and its position relative to your head. Android XR doesn’t report these, so the defaults are the provisional XREAL AURA values from [xrblocks](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts). The camera image arrives a little late, so the script projects it with your head pose from that long ago; set the delay in the Inspector. |
 | [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | Shows what the compute puck reports, one line per event: the clicks and scrolling of the trackpad from the Android Mouse Interaction device, and the motion sensors. It writes the same lines to logcat. The **Android Mouse Interaction Profile** must be on in the OpenXR settings. |
 | [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | Casts a ray in the direction of the puck’s orientation from `AndroidGameRotationVector`, moves the cube under the ray while the trackpad is pressed, and turns the ray’s heading to your view on a long press. Set the ray origin, the ray length, the long press time, and the puck’s forward axis in the Inspector. |
-| [`WorldLabel.cs`](./OpenXR-Sample/Assets/Scripts/WorldLabel.cs) | Shows a short text, such as how to use a scene, at its position in the world. |
 
 ## Requirements
 

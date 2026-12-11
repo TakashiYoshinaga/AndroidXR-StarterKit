@@ -45,7 +45,6 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 | [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | 点群をカメラ画像で色付けします。各点を、カメラの焦点距離と頭に対するカメラの位置を使って画像に投影します。Android XR はこれらを提供しないため、初期値には [xrblocks](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts) の XREAL AURA 向けの暫定値を使っています。カメラ画像は少し遅れて届くため、その分だけ前の頭の姿勢で投影します。遅延の量は Inspector で設定できます。 |
 | [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | コンピュートパックが報告する内容を、1 イベント 1 行で表示します。Android Mouse Interaction デバイスのトラックパッドのクリックとスクロール、およびモーションセンサーが対象です。同じ内容を logcat にも出力します。OpenXR の設定で **Android Mouse Interaction Profile** を有効にしておく必要があります。 |
 | [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | `AndroidGameRotationVector` から得た puck の向きにレイを飛ばし、トラックパッドを押している間はレイの先のキューブを動かし、長押しするとレイの方位を見ている方向に合わせます。レイの始点、長さ、長押しの時間、puck の前方の軸は Inspector で設定できます。 |
-| [`WorldLabel.cs`](./OpenXR-Sample/Assets/Scripts/WorldLabel.cs) | シーンの使い方のような短い文字を、このオブジェクトの位置に表示します。 |
 
 ## 必要な環境
 
