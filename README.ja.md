@@ -23,7 +23,7 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 | [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | 距離を色で表した点群を表示し、更新を止めて計測結果を観察します。 |
 | [`7-RgbDepthAlignment`](./OpenXR-Sample/Assets/Scenes/7-RgbDepthAlignment.unity) | **Camera color** で、点群の色をカメラ画像の色と距離に応じた色に切り替えます。 |
 | [`8-PuckInputLog`](./OpenXR-Sample/Assets/Scenes/8-PuckInputLog.unity) | トラックパッドのクリック・スクロールと Puck の動きを、画面と logcat で確認します。 |
-| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | Puck の向きでレイを操作し、トラックパッドを押しながらキューブを動かします。 |
+| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | Puck の向きでレイを操作し、トラックパッドをクリックしてキューブを持ち上げ、もう一度クリックして置きます。 |
 
 シーン 3〜7 では、実機に表示される権限リクエストを許可してください。シーン 8〜9 では、Android の OpenXR 設定で **Android Mouse Interaction Profile** が有効になっているか確認してください。
 
@@ -33,7 +33,7 @@ XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プ�
 - **5 · 画像追跡**　初期設定では、マーカーを見失うとキューブが最後の位置と向きにとどまります。見失ったときに非表示にする設定も Inspector で選べます。
 - **6〜7 · 深度**　深度の色は 0.3 m の青から 2.5 m の赤まで変化し、プレビューは頭の動きに追従します。**Smoothing** で平滑化を切り替え、**Measuring / Stopped** で深度表示の更新を停止・再開します。シーン 7 では停止時にカメラ画像の色も固定されます。
 - **8 · Puck 入力**　タップ、押し込み、長押しは、いずれもクリックの押下・解放として届きます。2 本指スクロールでは継続フレーム数と移動量を確認できます。logcat では `[PuckInput]` で絞り込めます。
-- **9 · Puck ポインター**　レイはキューブに当たると黄色、つかんでいる間は緑になります。向きが徐々にずれたときは、キューブのない場所にレイを向けてトラックパッドを 1 秒長押しすると、視線の方向に合わせ直せます。レイの動く軸が合わない場合は、Inspector の **Puck Forward Axis** を調整します。
+- **9 · Puck ポインター**　レイはキューブに当たると黄色、つかんでいる間は緑になります（もう一度クリックすると置きます）。向きが徐々にずれたときは、キューブのない場所にレイを向けてトラックパッドを 1 秒長押しすると、視線の方向に合わせ直せます。レイの動く軸が合わない場合は、Inspector の **Puck Forward Axis** を調整します。
 
 </details>
 
@@ -91,7 +91,7 @@ clone した直後のプロジェクトは、通常の **Android** プラット�
 | [`DepthControls.cs`](./OpenXR-Sample/Assets/Scripts/DepthControls.cs) | 時間方向の平滑化を切り替え、深度表示の更新を停止・再開します。 |
 | [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | カメラ画像の色を深度点群に投影します。 |
 | [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | Compute Puck の入力とセンサー情報を画面と logcat に出力します。 |
-| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | `AndroidGameRotationVector` でレイを制御し、トラックパッドの押下でキューブを動かします。 |
+| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | `AndroidGameRotationVector` でレイを制御し、トラックパッドのクリックでキューブを動かします。 |
 
 シーン 7 は XREAL AURA 向けの暫定的なカメラ較正値を使います。カメラ画像の撮影時点と頭の姿勢を合わせるための遅延は Inspector で調整できます。[xrblocks の較正値](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts)
 

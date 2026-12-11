@@ -23,7 +23,7 @@ Open a scene from `Assets/Scenes` in the `OpenXR-Sample` Unity project.
 | [`6-DepthPointCloud`](./OpenXR-Sample/Assets/Scenes/6-DepthPointCloud.unity) | View a distance-colored point cloud and freeze it to inspect a single frame. |
 | [`7-RgbDepthAlignment`](./OpenXR-Sample/Assets/Scenes/7-RgbDepthAlignment.unity) | Use **Camera color** to switch the point cloud between camera and depth colors. |
 | [`8-PuckInputLog`](./OpenXR-Sample/Assets/Scenes/8-PuckInputLog.unity) | Inspect trackpad clicks, scrolling, and puck motion on screen and in logcat. |
-| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | Aim the ray by tilting the puck, then press the trackpad to drag a cube. |
+| [`9-PuckPointer`](./OpenXR-Sample/Assets/Scenes/9-PuckPointer.unity) | Aim the ray by tilting the puck, then click the trackpad to pick up a cube and click again to drop it. |
 
 Grant the requested permissions in scenes 3–7. For scenes 8–9, check that **Android Mouse Interaction Profile** is enabled in the Android OpenXR settings.
 
@@ -33,7 +33,7 @@ Grant the requested permissions in scenes 3–7. For scenes 8–9, check that **
 - **5 · Image tracking** — By default, the cube stays at its last pose when tracking is lost. You can set it to hide in the Inspector.
 - **6–7 · Depth** — The depth colors run from blue at 0.3 m to red at 2.5 m. The preview panel follows your head. Use **Smoothing** to toggle temporal smoothing and **Measuring / Stopped** to freeze or resume the depth view. In scene 7, freezing also captures the current camera colors.
 - **8 · Puck input** — Taps, presses, and long presses arrive as click down/up events. Two-finger scrolls report duration in frames and scroll deltas. Filter logcat by `[PuckInput]`.
-- **9 · Puck pointer** — The ray turns yellow over a cube and green while you hold it. To correct heading drift, aim at empty space and hold the trackpad for one second. Adjust **Puck Forward Axis** in the Inspector if the ray points off-axis.
+- **9 · Puck pointer** — The ray turns yellow over a cube and green while you carry it (click again to drop it). To correct heading drift, aim at empty space and hold the trackpad for one second. Adjust **Puck Forward Axis** in the Inspector if the ray points off-axis.
 
 </details>
 
@@ -91,7 +91,7 @@ The scripts in `Assets/Scripts` were written for this starter kit. Reuse them as
 | [`DepthControls.cs`](./OpenXR-Sample/Assets/Scripts/DepthControls.cs) | Toggles temporal smoothing and freezes or resumes the depth view. |
 | [`RgbDepthAlignment.cs`](./OpenXR-Sample/Assets/Scripts/RgbDepthAlignment.cs) | Projects camera colors onto the depth point cloud. |
 | [`PuckInputLogger.cs`](./OpenXR-Sample/Assets/Scripts/PuckInputLogger.cs) | Reports Compute Puck input and sensor data on screen and in logcat. |
-| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | Drives a ray from `AndroidGameRotationVector` and moves cubes on trackpad presses. |
+| [`PuckPointer.cs`](./OpenXR-Sample/Assets/Scripts/PuckPointer.cs) | Drives a ray from `AndroidGameRotationVector` and moves cubes with trackpad clicks. |
 
 Scene 7 uses provisional XREAL AURA camera calibration values. Adjust the camera delay in the Inspector to match the camera frame to an earlier head pose. [xrblocks calibration source](https://github.com/google/xrblocks/blob/main/src/camera/AuraCameraParams.ts)
 

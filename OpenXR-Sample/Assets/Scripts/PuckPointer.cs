@@ -10,7 +10,7 @@ namespace AndroidXRStarterKit
     /// <summary>
     /// Shoots a ray in the direction the XREAL AURA compute puck is facing and lets it move cubes.
     /// - The puck orientation comes from AndroidGameRotationVector (a gyroscope + accelerometer sensor).
-    /// - Press the puck trackpad while the ray hits a cube: the cube follows the ray.
+    /// - Click the puck trackpad while the ray hits a cube: the cube follows the ray until the next click.
     /// - Hold the trackpad on empty space: align the ray heading with where the user is looking.
     ///   The sensor has no compass, so its heading slowly drifts and needs this now and then.
     /// </summary>
@@ -32,6 +32,7 @@ namespace AndroidXRStarterKit
 
         float _holdTime;
         bool _alignedByThisPress;
+        bool _ignoreHold;
 
         void Awake()
         {
@@ -68,41 +69,44 @@ namespace AndroidXRStarterKit
             Vector3 direction = _headingOffset * puckRotation * _puckForwardAxis;
             bool isHit = Physics.Raycast(origin, direction, out RaycastHit hit, _rayLength);
 
-            // 3. Trackpad press.
+            // 3. Trackpad click. A click toggles the grab, so the finger does not have to stay on the
+            //    trackpad while the puck moves (the click is cancelled when the finger slides).
             var click = trackpad.click;
             if (click.wasPressedThisFrame)
             {
                 _holdTime = 0f;
                 _alignedByThisPress = false;
-                if (isHit)
+                _ignoreHold = false;
+                if (_grabbed != null)
                 {
-                    // Pressed on a cube: grab it, keeping its distance and offset from the ray.
+                    // Second click: drop the cube. This press must not start a long press.
+                    _grabbed = null;
+                    _ignoreHold = true;
+                }
+                else if (isHit)
+                {
+                    // Click on a cube: grab it, keeping its distance and offset from the ray.
                     _grabbed = hit.transform;
                     _grabOffset = _grabbed.position - hit.point;
                     _grabDistance = hit.distance;
+                    _ignoreHold = true;
                 }
             }
 
-            if (click.isPressed)
+            if (_grabbed != null)
             {
-                if (_grabbed != null)
+                _grabbed.position = origin + direction * _grabDistance + _grabOffset;
+            }
+            else if (click.isPressed && !_ignoreHold)
+            {
+                // Pressed on empty space: after a long press, align the heading once.
+                _holdTime += Time.deltaTime;
+                if (_holdTime >= _alignHoldSeconds && !_alignedByThisPress)
                 {
-                    _grabbed.position = origin + direction * _grabDistance + _grabOffset;
-                }
-                else
-                {
-                    // Pressed on empty space: after a long press, align the heading once.
-                    _holdTime += Time.deltaTime;
-                    if (_holdTime >= _alignHoldSeconds && !_alignedByThisPress)
-                    {
-                        AlignHeading(puckRotation * _puckForwardAxis, head.transform);
-                        _alignedByThisPress = true;
-                    }
+                    AlignHeading(puckRotation * _puckForwardAxis, head.transform);
+                    _alignedByThisPress = true;
                 }
             }
-
-            if (click.wasReleasedThisFrame)
-                _grabbed = null;
 
             // 4. Draw the ray: white = nothing, yellow = on a cube, green = holding a cube.
             _line.SetPosition(0, origin);
