@@ -4,9 +4,13 @@
 
 A Unity starter project for XREAL AURA on Android XR, with ten sample scenes covering hand tracking, spatial UI, camera and depth sensing, and Compute Puck input. It uses OpenXR, XR Interaction Toolkit, and the Universal Render Pipeline (URP).
 
-| [Objects, hands, and UI (0–2)](https://youtu.be/52wZrd1oV24) | [Camera, occlusion, and tracking (3–5)](https://youtu.be/FxXNzq-5ClU) | [Depth point clouds (6–7)](https://youtu.be/5Tn0rGXJKUk) |
-| --- | --- | --- |
-| [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) | [![Android XR depth point cloud and camera color demo video](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) |
+| [Objects, hands, and UI (0–2)](https://youtu.be/52wZrd1oV24) | [Camera, occlusion, and tracking (3–5)](https://youtu.be/FxXNzq-5ClU) |
+| --- | --- |
+| [![Android XR Starter Sample demo video](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR Starter Sample ver.2 demo video](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) |
+
+| [Depth point clouds (6–7)](https://youtu.be/5Tn0rGXJKUk) | [Compute Puck pointer (8–9)](https://youtu.be/4E2yk_6i3gQ) |
+| --- | --- |
+| [![Android XR depth point cloud and camera color demo video](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) | [![Android XR Compute Puck pointer demo video](https://img.youtube.com/vi/4E2yk_6i3gQ/maxresdefault.jpg)](https://youtu.be/4E2yk_6i3gQ) |
 
 ## Sample scenes
 

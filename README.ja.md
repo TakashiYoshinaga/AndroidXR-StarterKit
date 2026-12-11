@@ -4,9 +4,13 @@
 
 XREAL AURA 向けの Android XR アプリ開発を始めるための Unity プロジェクトです。10 のサンプルシーンで、ハンドトラッキング、空間 UI、カメラ映像と深度、Compute Puck の入力を試せます。OpenXR、XR Interaction Toolkit、Universal Render Pipeline（URP）を使用しています。
 
-| [3D 表示・手の操作・UI（0〜2）](https://youtu.be/52wZrd1oV24) | [カメラ・遮蔽・画像追跡（3〜5）](https://youtu.be/FxXNzq-5ClU) | [深度点群（6〜7）](https://youtu.be/5Tn0rGXJKUk) |
-| --- | --- | --- |
-| [![Android XR スターターサンプルのデモ動画（YouTube）](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR スターターサンプル ver.2 のデモ動画（YouTube）](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) | [![Android XR デプス点群とカラー化のデモ動画（YouTube）](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) |
+| [3D 表示・手の操作・UI（0〜2）](https://youtu.be/52wZrd1oV24) | [カメラ・遮蔽・画像追跡（3〜5）](https://youtu.be/FxXNzq-5ClU) |
+| --- | --- |
+| [![Android XR スターターサンプルのデモ動画（YouTube）](https://img.youtube.com/vi/52wZrd1oV24/maxresdefault.jpg)](https://youtu.be/52wZrd1oV24) | [![Android XR スターターサンプル ver.2 のデモ動画（YouTube）](https://i.ytimg.com/vi/FxXNzq-5ClU/maxresdefault.jpg)](https://youtu.be/FxXNzq-5ClU) |
+
+| [深度点群（6〜7）](https://youtu.be/5Tn0rGXJKUk) | [Compute Puck のポインター（8〜9）](https://youtu.be/4E2yk_6i3gQ) |
+| --- | --- |
+| [![Android XR デプス点群とカラー化のデモ動画（YouTube）](https://img.youtube.com/vi/5Tn0rGXJKUk/maxresdefault.jpg)](https://youtu.be/5Tn0rGXJKUk) | [![Android XR Compute Puck ポインターのデモ動画（YouTube）](https://img.youtube.com/vi/4E2yk_6i3gQ/maxresdefault.jpg)](https://youtu.be/4E2yk_6i3gQ) |
 
 ## サンプルシーン
 
